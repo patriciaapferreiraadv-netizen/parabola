@@ -2,6 +2,8 @@
 
 App de streaming cristão para adultos: **mini filmes** (9 a 20 min) e **séries em temporadas no estilo dorama** (episódios de 8 a 15 min), com reflexão bíblica, diário pessoal e guia para grupos no fim de cada vídeo.
 
+**No ar:** https://parabola-app.pages.dev (Cloudflare Pages, publica sozinho a cada envio para `main`).
+
 Versão 0.1: app web instalável (PWA). Funciona sem nenhuma conta configurada, salvando tudo no aparelho; com o Supabase configurado, ganha login e sincronização entre aparelhos.
 
 ## Stack (só planos gratuitos)
