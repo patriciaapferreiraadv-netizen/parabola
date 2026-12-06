@@ -7,6 +7,7 @@ import Entrar from './pages/Entrar'
 import FilmeDetalhe from './pages/FilmeDetalhe'
 import Filmes from './pages/Filmes'
 import Inicio from './pages/Inicio'
+import Legal from './pages/Legal'
 import Lista from './pages/Lista'
 import Perfil from './pages/Perfil'
 import SerieDetalhe from './pages/SerieDetalhe'
@@ -39,6 +40,8 @@ function Casca() {
           <Route path="/lista" element={<Lista />} />
           <Route path="/perfil" element={<Perfil />} />
           <Route path="/entrar" element={<Entrar />} />
+          <Route path="/termos" element={<Legal doc="termos" />} />
+          <Route path="/privacidade" element={<Legal doc="privacidade" />} />
           <Route path="/filme/:id" element={<FilmeDetalhe />} />
           <Route path="/serie/:id" element={<SerieDetalhe />} />
           <Route path="*" element={<Inicio />} />

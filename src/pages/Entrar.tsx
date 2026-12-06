@@ -1,7 +1,9 @@
 import { useState, type FormEvent } from 'react'
-import { Navigate } from 'react-router-dom'
+import { Link, Navigate } from 'react-router-dom'
 import { useEstado } from '../lib/estado'
 import { supabase } from '../lib/supabase'
+
+const LOGIN_GOOGLE = import.meta.env.VITE_LOGIN_GOOGLE === '1'
 
 export default function Entrar() {
   const { sessao } = useEstado()
@@ -16,6 +18,11 @@ export default function Entrar() {
     const { error } = await supabase!.auth.signInWithOtp({ email, options: { emailRedirectTo: location.origin + location.pathname } })
     setEstado(error ? error.message : 'enviado')
   }
+  const google = async () => {
+    setEstado('enviando')
+    const { error } = await supabase!.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + location.pathname } })
+    if (error) setEstado(error.message)
+  }
   return (
     <div className="body">
       <h2 className="titulo-pagina">Entrar</h2>
@@ -26,10 +33,11 @@ export default function Entrar() {
           <label htmlFor="email">Seu e-mail</label>
           <input id="email" type="email" required autoComplete="email" value={email} onChange={e => setEmail(e.target.value)} />
           <label className="check"><input type="checkbox" checked={aceite} onChange={e => setAceite(e.target.checked)} required />
-            <span>Li e aceito os Termos de Uso e a Política de Privacidade.</span></label>
+            <span>Li e aceito os <Link to="/termos">Termos de Uso</Link> e a <Link to="/privacidade">Política de Privacidade</Link>.</span></label>
           <button className="btn" disabled={estado === 'enviando' || !aceite}>{estado === 'enviando' ? 'Enviando…' : 'Receber link de acesso'}</button>
           {estado && estado !== 'enviando' && <div className="sm erro">Não deu certo: {estado}</div>}
           <div className="sm">Sem senha: você recebe um link por e-mail a cada acesso.</div>
+          {LOGIN_GOOGLE && <button type="button" className="btn ghost" disabled={!aceite} onClick={google}>Entrar com Google</button>}
         </form>
       )}
     </div>

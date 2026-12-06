@@ -79,6 +79,7 @@ export default function Perfil() {
       <div className="box">
         <h3>Sobre o Parábola</h3>
         <div className="sm">Filmes curtos e séries em temporadas, gerados com IA e revisados por um conselho editorial, sobre temas da vida adulta: casamento, luto, trabalho, dependência e perdão.</div>
+        <div className="row mt"><Link className="btn ghost" to="/termos">Termos de Uso</Link><Link className="btn ghost" to="/privacidade">Privacidade</Link></div>
       </div>
     </div>
   )

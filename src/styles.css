@@ -143,3 +143,10 @@ details ol{margin:10px 0 0;padding-left:20px;color:#eadcd6}
 .toast.on{opacity:1}
 .diary{border-top:1px solid var(--line);padding:10px 0}.diary:first-of-type{border-top:0}
 .diary b{display:block;font-size:14px}.diary div{font-size:14px;color:#eadcd6;white-space:pre-wrap}
+.legal h1{font-size:30px;margin-bottom:6px}.legal h2{font-size:21px;margin:22px 0 8px}
+.legal p,.legal li{color:#eadcd6;font-size:15px}.legal ul{padding-left:20px}
+.legal em{color:var(--soft)}.legal strong{color:var(--ink)}
+.legal a,.check a{color:var(--gold);text-decoration:underline}
+.legal table{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0}
+.legal th,.legal td{border-top:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+.legal th{color:var(--soft);font-weight:700}
